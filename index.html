@@ -1421,6 +1421,73 @@ footer {
   padding: 14px 22px;
   border-radius: 2px;
 }
+
+/* ═══ MOBILE NAV HAMBURGER ═══ */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 110;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--charcoal);
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.2,0,0,1);
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.98);
+  z-index: 105;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 80px 40px 40px;
+}
+.mobile-nav-overlay.open { display: flex; }
+.mobile-nav-overlay a {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 44px;
+  letter-spacing: -1px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  width: 100%;
+  text-align: center;
+  transition: color 0.3s;
+}
+.mobile-nav-overlay a:last-child { border-bottom: none; }
+.mobile-nav-overlay a:hover, .mobile-nav-overlay a.active { color: var(--teal-deep); }
+.mobile-nav-cta {
+  margin-top: 32px;
+  display: inline-block;
+  background: var(--teal-dark);
+  color: white !important;
+  font-family: var(--sans) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  padding: 16px 40px !important;
+  border-radius: 999px !important;
+  border: none !important;
+}
+@media (max-width: 1024px) {
+  .nav-hamburger { display: flex; }
+}
 </style>
 </head>
 <body>
@@ -1440,8 +1507,21 @@ footer {
     <a onclick="showPage('finances')" data-page="finances">Finances</a>
     <a onclick="showPage('contact')" data-page="contact">Say Hello</a>
   </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
   <a href="tel:5137418223" class="nav-phone">(513) 741-8223</a>
 </nav>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay">
+  <a onclick="mobileNav('home')">Home</a>
+  <a onclick="mobileNav('about')">About</a>
+  <a onclick="mobileNav('services')">Services</a>
+  <a onclick="mobileNav('finances')">Finances</a>
+  <a onclick="mobileNav('contact')">Say Hello</a>
+  <a href="tel:5137418223" class="mobile-nav-cta">(513) 741-8223</a>
+</div>
 
 <!-- ═══════════════════════════════════════════════ -->
 <!-- ═══ PAGE: HOME ═══════════════════════════════ -->
@@ -1586,7 +1666,7 @@ footer {
         </div>
         <div class="service-arrow">&rarr;</div>
       </a>
-      <a onclick="showPage('services')" class="service reveal">
+      <a onclick="showPage('services');setTimeout(function(){var el=document.getElementById('svc-family');if(el)el.scrollIntoView({behavior:'smooth'});},100);" class="service reveal">
         <div class="service-num">05</div>
         <div class="service-content">
           <h3>Family Dentistry</h3>
@@ -1663,11 +1743,10 @@ footer {
 <!-- ═══ PAGE: ABOUT ═══════════════════════════════ -->
 <!-- ═══════════════════════════════════════════════ -->
 <div id="page-about" class="page">
-
-
+  <div style="padding-top:88px;"></div>
 
   <!-- Our Story -->
-  <div class="img-split reveal">
+  <div class="img-split reveal" id="about-story">
     <div class="is-text">
       <div class="section-head">
         <div class="section-number">01 &mdash; Our Story</div>
@@ -1745,7 +1824,7 @@ footer {
 
 
   <!-- Team -->
-  <section>
+  <section id="about-team">
     <div class="section-head reveal">
       <div class="section-number">04 &mdash; Our Team</div>
       <div><h2>The people<br><em>behind</em> your smile.</h2></div>
@@ -1833,7 +1912,7 @@ footer {
   </div>
 
   <!-- Cosmetic -->
-  <div style="background: var(--cream);">
+  <div id="svc-cosmetic" style="background: var(--cream);">
     <div class="img-split reveal reverse" style="padding: 80px 60px;">
       <div class="is-text">
         <div class="section-head"><div class="section-number">02 &mdash; Cosmetic</div><h2>Your best smile<br><em>awaits.</em></h2></div>
@@ -1857,7 +1936,7 @@ footer {
   </div>
 
   <!-- Orthodontics -->
-  <div style="background: var(--cream);">
+  <div id="svc-orthodontics" style="background: var(--cream);">
     <div class="img-split reveal reverse" style="padding: 80px 60px;">
       <div class="is-text">
         <div class="section-head"><div class="section-number">04 &mdash; Orthodontics</div><h2>A straighter smile,<br><em>on your terms.</em></h2></div>
@@ -1870,7 +1949,7 @@ footer {
   </div>
 
   <!-- Family -->
-  <div class="img-split reveal">
+  <div class="img-split reveal" id="svc-family">
     <div class="is-text">
       <div class="section-head"><div class="section-number">05 &mdash; Family</div><h2>Care for<br><em>every</em> stage of life.</h2></div>
       <p class="lead">We take care of entire families &mdash; your kids, your parents, your grandparents. One practice. Every generation.</p>
@@ -1955,7 +2034,7 @@ footer {
 
     <div class="fin-row reveal">
       <div>
-        <div class="fin-label">05 &mdash; Membership Plan</div>
+        <div class="fin-label">04 &mdash; Membership Plan</div>
       </div>
       <div>
         <div class="fin-title">No insurance?<br><em style="font-style:italic;color:var(--teal-deep);">We&rsquo;ve got a plan.</em></div>
@@ -1969,7 +2048,7 @@ footer {
 
     <div class="fin-row reveal">
       <div>
-        <div class="fin-label">04 &mdash; A Few Things</div>
+        <div class="fin-label">05 &mdash; A Few Things</div>
       </div>
       <div>
         <div class="fin-title">Worth <em style="font-style:italic;color:var(--teal-deep);">knowing.</em></div>
@@ -2069,7 +2148,7 @@ footer {
       <!-- Right: CTA -->
       <div style="background:var(--paper); padding:40px; border-top:3px solid var(--teal); display:flex; flex-direction:column; justify-content:center;">
         <div style="font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;">Ready to Schedule?</div>
-        <h3 style="font-family:var(--serif);font-weight:300;font-size:36px;color:var(--ink);margin-bottom:16px;line-height:1.1;">We'd love to<br><em style="color:var(--teal-dark);">hear from you.</em></h3>
+        <h3 style="font-family:var(--serif);font-weight:300;font-size:36px;color:var(--ink);margin-bottom:16px;line-height:1.1;">Let's find<br><em style="color:var(--teal-dark);">your time.</em></h3>
         <p style="font-family:var(--sans);font-size:15px;color:#666;line-height:1.65;margin-bottom:32px;">The best way to reach us is by phone. We prefer to speak with you directly so we can understand what you need and find the right time for your visit.</p>
         <a href="tel:5137418223" style="display:inline-block;background:var(--teal-dark);color:white;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0.08em;padding:18px 36px;text-decoration:none;border-radius:2px;margin-bottom:16px;">Call (513) 741-8223 &rarr;</a>
         <a href="mailto:delaetdentistry@gmail.com" style="display:inline-block;border:1px solid rgba(0,0,0,0.15);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;padding:16px 36px;text-decoration:none;border-radius:2px;">Email Us Instead</a>
@@ -2140,7 +2219,7 @@ footer {
     <div>
       <div class="foot-head">Call</div>
       <a class="foot-link" href="tel:5137418223">(513) 741-8223</a>
-      <a class="foot-link">Fax: (513) 741-8234</a>
+      <span class="foot-link" style="cursor:default;">Fax: (513) 741-8234</span>
       <div class="foot-head" style="margin-top:28px;margin-bottom:12px;">Patient Forms</div>
       <a class="foot-link" href="./src/New-Patient-Form-PDF.pdf" target="_blank" rel="noopener">New Patient Form &#8599;</a>
       <a class="foot-link" href="./src/Health-History-Update-Form-PDF.pdf" target="_blank" rel="noopener">Health History &#8599;</a>
@@ -2173,7 +2252,7 @@ const pageMeta = {
 
 const sectionMap = {
   home:     [['top','Home'],['reviews-home','Reviews'],['services-home','Services'],['quote-home','Promise'],['space-home','Our Space']],
-  about:    [['top','About'],['top','Our Story'],['top','Team']],
+  about:    [['top','About'],['about-story','Our Story'],['about-team','Our Team']],
   services: [['top','Overview']],
   finances: [['top','Overview']],
   contact:  [['top','Say Hello']]
@@ -2300,6 +2379,26 @@ if (flourish && window.matchMedia('(min-width: 1025px)').matches && !window.matc
   document.querySelectorAll(ctaSelectors).forEach(el => {
     el.addEventListener('mouseenter', () => flourish.classList.add('show'));
     el.addEventListener('mouseleave', () => flourish.classList.remove('show'));
+  });
+}
+
+// ═══ MOBILE NAV ═══
+function toggleMobileNav() {
+  const overlay = document.getElementById('mobileNavOverlay');
+  const btn = document.getElementById('navHamburger');
+  const isOpen = overlay.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+function mobileNav(page) {
+  const overlay = document.getElementById('mobileNavOverlay');
+  const btn = document.getElementById('navHamburger');
+  overlay.classList.remove('open');
+  btn.classList.remove('open');
+  document.body.style.overflow = '';
+  showPage(page);
+  document.querySelectorAll('.mobile-nav-overlay a[onclick]').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('onclick').includes("'" + page + "'"));
   });
 }
 
