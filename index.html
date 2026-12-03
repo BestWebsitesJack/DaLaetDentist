@@ -22,6 +22,16 @@
 <meta property="og:description" content="Dr. TJ DeLaet, DMD. Born &amp; raised in White Oak, Cincinnati. 45-year practice legacy. 400+ 5-star reviews.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://delaetdentistry.com/">
+<meta property="og:image" content="https://delaetdentistry.com/src/hero-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="DeLaet Dentistry">
+<meta property="og:locale" content="en_US">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeLaet Dentistry | Family &amp; Cosmetic Dentist | White Oak Cincinnati">
+<meta name="twitter:description" content="Dr. TJ DeLaet, DMD. Born &amp; raised in White Oak, Cincinnati. 45-year practice legacy. 400+ 5-star reviews.">
+<meta name="twitter:image" content="https://delaetdentistry.com/src/hero-3.jpg">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +61,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "07:00", "closes": "15:00" }
   ],
   "founder": { "@type": "Person", "name": "Dr. Tyler DeLaet, DMD" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "reviewCount": "400" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "reviewCount": 400 },
   "areaServed": ["White Oak","Groesbeck","Monfort Heights","Cheviot","Dent","North Bend","Colerain","Western Hills","Cincinnati"]
 }
 </script>
@@ -376,7 +386,6 @@ nav {
 #page-about .hero-image-frame {
   height: 100%;
   overflow: hidden;
-  overflow: hidden;
 }
 #page-about .hero-image-frame img {
   width: 100% !important;
@@ -621,7 +630,6 @@ section {
 }
 
 /* ═══ GALLERY ═══ */
-@media (max-width: 1024px) { }
 /* ═══ MEET DR SECTION ═══ */
 .meet-section {
   display: grid;
@@ -1216,6 +1224,7 @@ footer {
   .meet-section { grid-template-columns: 1fr; gap: 48px; padding: 100px 32px; }
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .contact-grid { grid-template-columns: 1fr; gap: 0; padding: 0 32px; }
+  .contact-info-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
   .contact-value { font-size: 32px; }
   .awards-list { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
@@ -1266,6 +1275,7 @@ footer {
   .foot-brand { font-size: 26px; }
   .contact-value { font-size: 26px; }
   .contact-grid { padding: 0 20px; }
+  .contact-info-grid { grid-template-columns: 1fr !important; gap: 32px !important; padding: 0 !important; }
   .team-grid { grid-template-columns: 1fr; }
   .team-row-2, .team-row-3 { grid-template-columns: 1fr; gap: 24px; max-width: 240px; margin: 0 auto; }
   .fin-title { font-size: 28px; letter-spacing: -0.8px; }
@@ -1533,7 +1543,7 @@ footer {
 
 <!-- ═══ NAV ═══ -->
 <nav>
-  <a href="#" class="nav-logo" onclick="showPage('home');return false;">
+  <a href="/" class="nav-logo" onclick="showPage('home');return false;">
     <img src="./src/logo.png" alt="DeLaet Dentistry">
   </a>
   <div class="nav-links" id="navLinks">
@@ -1725,10 +1735,10 @@ footer {
   <!-- Gallery -->
   <div id="space-home" style="position:relative;">
     <div class="gallery-strip" id="gallery-grid">
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt=""><div class="gallery-caption">The front door</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt=""><div class="gallery-caption">Where you'll walk in</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt=""><div class="gallery-caption">Where you'll wait</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt=""><div class="gallery-caption">Where the magic happens</div></div>
+      <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt="DeLaet Dentistry exterior — White Oak, Cincinnati"><div class="gallery-caption">The front door</div></div>
+      <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt="DeLaet Dentistry entrance"><div class="gallery-caption">Where you'll walk in</div></div>
+      <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt="DeLaet Dentistry waiting room"><div class="gallery-caption">Where you'll wait</div></div>
+      <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"><div class="gallery-caption">Where the magic happens</div></div>
     </div>
     <button onclick="gcMove(-1)" aria-label="Previous" style="position:absolute;top:50%;left:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8592;</button>
     <button onclick="gcMove(1)" aria-label="Next" style="position:absolute;top:50%;right:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8594;</button>
@@ -1762,11 +1772,11 @@ footer {
     <blockquote style="color:var(--ink);font-size:38px;">A smile transformation.<br><em>Case 01.</em></blockquote>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:900px;margin:60px auto 0;">
       <div style="overflow:hidden;position:relative;">
-        <img loading="lazy" src="./src/before-01.jpg" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
+        <img loading="lazy" src="./src/before-01.jpg" alt="Before smile transformation — DeLaet Dentistry" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
         <div style="position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,0.6);color:white;padding:6px 14px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;">Before</div>
       </div>
       <div style="overflow:hidden;position:relative;">
-        <img loading="lazy" src="./src/after-01.jpg" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
+        <img loading="lazy" src="./src/after-01.jpg" alt="After smile transformation — DeLaet Dentistry" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
         <div style="position:absolute;bottom:16px;left:16px;background:var(--teal-deep);color:white;padding:6px 14px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;">After</div>
       </div>
     </div>
@@ -1851,10 +1861,10 @@ footer {
     <p class="section-head-sub reveal">We&rsquo;ve invested in a complete renovation of our space and technology so every visit is as comfortable and modern as possible.</p>
   </section>
   <div class="gallery-strip">
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt=""><div class="gallery-caption">The front door</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt=""><div class="gallery-caption">The entrance</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt=""><div class="gallery-caption">The waiting room</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt=""><div class="gallery-caption">Where you'll be cared for</div></div>
+    <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt="DeLaet Dentistry exterior — White Oak, Cincinnati"><div class="gallery-caption">The front door</div></div>
+    <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt="DeLaet Dentistry entrance"><div class="gallery-caption">The entrance</div></div>
+    <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt="DeLaet Dentistry waiting room"><div class="gallery-caption">The waiting room</div></div>
+    <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"><div class="gallery-caption">Where you'll be cared for</div></div>
   </div>
 
 
@@ -2130,7 +2140,7 @@ footer {
   </div>
 
   <section style="padding: 56px 60px 72px;">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; max-width:1400px; margin:0 auto; align-items:start;">
+    <div class="contact-info-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; max-width:1400px; margin:0 auto; align-items:start;">
 
       <!-- Left: Info -->
       <div>
@@ -2263,9 +2273,9 @@ footer {
     </div>
     <div>
       <div class="foot-head">Hours</div>
-      <a class="foot-link">Mon &ndash; Wed: 8 &ndash; 5</a>
-      <a class="foot-link">Thursday: 7 &ndash; 3</a>
-      <a class="foot-link">Fri &ndash; Sun: Closed</a>
+      <span class="foot-link">Mon &ndash; Wed: 8 &ndash; 5</span>
+      <span class="foot-link">Thursday: 7 &ndash; 3</span>
+      <span class="foot-link">Fri &ndash; Sun: Closed</span>
     </div>
   </div>
   <div class="foot-bottom">
