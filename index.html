@@ -1206,6 +1206,7 @@ footer {
   .signature { font-size: 48px; }
   .trust-bar { grid-template-columns: repeat(2, 1fr); gap: 48px 24px; padding: 56px 32px; }
   .trust-item:nth-child(2)::before, .trust-item:nth-child(4)::before { display: none; }
+  .trust-item:nth-child(3)::before { display: none; }
   .trust-number { font-size: 44px; }
   section { padding: 100px 32px; }
   .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
@@ -1237,7 +1238,7 @@ footer {
   body::before { opacity: 0.015; }
   nav { padding: 10px 16px; }
   .nav-logo img { height: 44px; }
-  .nav-phone { font-size: 13px; }
+  .nav-phone { font-size: 13px; display: none; }
   .hero-left { padding: 40px 20px; }
   .hero .eyebrow { font-size: 10px; margin-bottom: 24px; }
   .hero h1 { font-size: 52px; letter-spacing: -1.5px; margin-bottom: 24px; }
@@ -1247,10 +1248,10 @@ footer {
   .hero-right { min-height: 320px; }
   .hero-badge { bottom: 20px; right: 20px; padding: 12px 16px; }
   .hero-badge-bottom { font-size: 14px; }
-  .trust-bar { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding: 40px 20px; }
+  .trust-bar { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 36px 20px; }
   .trust-item { padding-left: 20px; }
-  .trust-number { font-size: 36px; letter-spacing: -1px; }
-  .trust-text { font-size: 18px; }
+  .trust-number { font-size: 32px; letter-spacing: -1px; }
+  .trust-text { font-size: 20px; }
   .trust-label { font-size: 9px; }
   section { padding: 80px 20px; }
   .section-head h2 { font-size: 38px; letter-spacing: -1px; }
@@ -1275,6 +1276,15 @@ footer {
   .img-split .is-text p.lead { font-size: 18px; }
   .img-split .is-text p { font-size: 15px; }
   .meet { padding: 80px 20px; }
+  /* Services/About page: reduce hero-right image height on phone */
+  #page-services .hero-right { min-height: 220px; }
+  #page-about .hero-right { min-height: 240px; }
+  #page-finances .hero-right { min-height: 220px; }
+  #page-contact .hero-right { min-height: 220px; }
+  /* Keep hero-left from being overly padded */
+  .hero-left { min-height: unset !important; }
+  /* Fin row tighter on phone */
+  .fin-row { padding: 40px 0; }
 }
 
 /* Fix cream-bg img-split padding at smaller sizes */
@@ -1366,6 +1376,7 @@ footer {
 }
 
 /* Home full-bleed hero */
+/* Mobile override at bottom of this section */
 #page-home .hero-fullbleed {
   display: block;
   position: relative;
@@ -1420,6 +1431,23 @@ footer {
   background: rgba(255,255,255,0.95);
   padding: 14px 22px;
   border-radius: 2px;
+}
+@media (max-width: 640px) {
+  #page-home .hero-fullbleed {
+    min-height: 520px;
+    padding-bottom: 60px;
+  }
+  #page-home .hero-fullbleed .hero-left {
+    padding: 100px 20px 40px 20px;
+    max-width: 100%;
+  }
+  #page-home .hero-fullbleed h1 { font-size: 44px; letter-spacing: -1.5px; }
+  #page-home .hero-fullbleed .hero-badge {
+    bottom: 16px; right: 16px;
+    padding: 10px 14px;
+  }
+  #page-home .hero-fullbleed .hero-badge-top { font-size: 9px; }
+  #page-home .hero-fullbleed .hero-badge-bottom { font-size: 13px; }
 }
 
 /* ═══ MOBILE NAV HAMBURGER ═══ */
@@ -1487,6 +1515,10 @@ footer {
 }
 @media (max-width: 1024px) {
   .nav-hamburger { display: flex; }
+}
+@media (max-width: 640px) {
+  .nav-hamburger { padding: 10px; }
+  .nav-hamburger span { width: 22px; }
 }
 </style>
 </head>
@@ -2078,7 +2110,7 @@ footer {
         <span>Say Hello</span>
       </div>
       <h1 class="fade-in d2">
-        We&rsquo;d love<br>to <em>hear</em><br>from you.
+        Let&rsquo;s find<br><em>your time.</em>
       </h1>
       <p class="hero-sub fade-in d3">
         Call us to inquire about availability. We&rsquo;re happy to answer questions about treatment, insurance, or anything else &mdash; and we&rsquo;ll do our best to find a time that works.
