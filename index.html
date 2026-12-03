@@ -1204,7 +1204,7 @@ footer {
   .hero-sub { font-size: 16px; }
   .hero-right { min-height: 460px; }
   .signature { font-size: 48px; }
-  .trust-bar { grid-template-columns: repeat(2, 1fr); gap: 48px 24px; padding: 56px 32px; }
+  .trust-bar { grid-template-columns: repeat(2, 1fr) !important; gap: 48px 24px; padding: 56px 32px; }
   .trust-item:nth-child(2)::before, .trust-item:nth-child(4)::before { display: none; }
   .trust-item:nth-child(3)::before { display: none; }
   .trust-number { font-size: 44px; }
@@ -1248,11 +1248,13 @@ footer {
   .hero-right { min-height: 320px; }
   .hero-badge { bottom: 20px; right: 20px; padding: 12px 16px; }
   .hero-badge-bottom { font-size: 14px; }
-  .trust-bar { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 36px 20px; }
+  .trust-bar { grid-template-columns: 1fr 1fr !important; gap: 28px 20px; padding: 36px 20px; }
   .trust-item { padding-left: 20px; }
   .trust-number { font-size: 32px; letter-spacing: -1px; }
   .trust-text { font-size: 20px; }
   .trust-label { font-size: 9px; }
+  .trust-text[style*="font-size:40px"] { font-size: 24px !important; line-height: 1.1; }
+  .trust-text[style*="font-size: 40px"] { font-size: 24px !important; line-height: 1.1; }
   section { padding: 80px 20px; }
   .section-head h2 { font-size: 38px; letter-spacing: -1px; }
   .section-head-sub { font-size: 16px; }
@@ -1278,6 +1280,8 @@ footer {
   .meet { padding: 80px 20px; }
   /* Services/About page: reduce hero-right image height on phone */
   #page-services .hero-right { min-height: 220px; }
+  #page-services .hero, #page-about .hero, #page-finances .hero, #page-contact .hero { padding-top: 76px; }
+  #page-services .hero-left, #page-about .hero-left, #page-finances .hero-left, #page-contact .hero-left { padding-top: 24px; padding-bottom: 24px; }
   #page-about .hero-right { min-height: 240px; }
   #page-finances .hero-right { min-height: 220px; }
   #page-contact .hero-right { min-height: 220px; }
