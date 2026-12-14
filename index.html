@@ -1643,6 +1643,10 @@ footer {
 /* Font option 3: DM Serif Display has a single weight - never synthesize bold/light */
 h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"] { font-weight: 400; font-synthesis: none; }
 .lead, .hero-sub em, h1 em, h2 em, h3 em, blockquote em { font-weight: 400; }
+
+/* Award badges in the trust bar */
+.trust-badge img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; }
+@media (max-width: 640px) { .trust-badge img { max-width: 170px; } }
 </style>
 </head>
 <body>
@@ -1715,17 +1719,14 @@ h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"
       <div class="trust-number">45<sup>yr</sup></div>
       <div class="trust-label">Keeping Smiles Here</div>
     </div>
-    <div class="trust-item">
-      <div class="trust-text" style="font-family:var(--serif); font-size:40px; font-weight:300; color:var(--cream); line-height:1.1;">Top Dentist<br>2025</div>
-      <div class="trust-label">Cincinnati Magazine</div>
+    <div class="trust-item trust-badge">
+      <img src="./src/award-cincinnati-2025.png" alt="Cincinnati Magazine Top Dentist 2025" loading="lazy">
     </div>
-    <div class="trust-item">
-      <div class="trust-text" style="font-family:var(--serif); font-size:40px; font-weight:300; color:var(--cream); line-height:1.1;">Top Dentist<br>2026</div>
-      <div class="trust-label">Cincinnati Magazine</div>
+    <div class="trust-item trust-badge">
+      <img src="./src/award-cincinnati-2026.png" alt="Cincinnati Magazine Top Dentist 2026" loading="lazy">
     </div>
-    <div class="trust-item">
-      <div class="trust-text" style="font-family:var(--serif); font-size:40px; font-weight:300; color:var(--cream); line-height:1.1;">Colerain<br>Award</div>
-      <div class="trust-label">Placeholder</div>
+    <div class="trust-item trust-badge">
+      <img src="./src/award-colerain-2026.png" alt="Colerain Township Best Dentist 2026" loading="lazy">
     </div>
   </div>
 
