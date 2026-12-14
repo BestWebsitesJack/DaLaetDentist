@@ -1368,8 +1368,9 @@ footer {
   flex: var(--ar) 1 0%;
   min-width: 0;
   aspect-ratio: var(--ar);
-  transition: flex-grow 0.5s cubic-bezier(0.2,0,0,1);
 }
+#gallery-grid { transition: opacity 0.2s ease; }
+#gallery-grid.gc-fading { opacity: 0; }
 .gallery-strip.gallery-fit .gallery-caption { font-size: 18px; bottom: 18px; left: 18px; right: 18px; }
 /* Phone: all three photos in a single column at their natural shape */
 @media (max-width: 640px) {
@@ -1738,15 +1739,28 @@ footer {
       {src:'./src/hero-4.jpg', cap:'Where the magic happens', ar:1.5004}
     ];
     var offset = 0;
+    var busy = false;
     window.gcMove = function(dir){
-      offset = (offset + dir + all.length) % all.length;
-      var items = document.querySelectorAll('#gallery-grid .gallery-item');
-      items.forEach(function(item, i){
-        var d = all[(offset + i) % all.length];
-        item.querySelector('img').src = d.src;
-        item.querySelector('.gallery-caption').textContent = d.cap;
-        item.style.setProperty('--ar', d.ar);
-      });
+      if (busy) return;
+      busy = true;
+      var grid = document.getElementById('gallery-grid');
+      grid.classList.add('gc-fading');
+      setTimeout(function(){
+        offset = (offset + dir + all.length) % all.length;
+        var items = grid.querySelectorAll('.gallery-item');
+        items.forEach(function(item, i){
+          var d = all[(offset + i) % all.length];
+          item.querySelector('img').src = d.src;
+          item.querySelector('.gallery-caption').textContent = d.cap;
+          item.style.setProperty('--ar', d.ar);
+        });
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            grid.classList.remove('gc-fading');
+            setTimeout(function(){ busy = false; }, 200);
+          });
+        });
+      }, 200);
     };
   })();
   </script>
