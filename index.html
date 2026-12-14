@@ -1378,6 +1378,14 @@ footer {
 @media (max-width: 1024px) {
   .wwd-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
 }
+/* About: Meet Dr. DeLaet */
+.meet-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 80px; align-items: start; }
+.meet-photo img { display: block; width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; }
+.meet-photo-title { margin-top: 16px; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal-deep); font-weight: 600; }
+@media (max-width: 1024px) {
+  .meet-grid { grid-template-columns: 1fr; gap: 48px; }
+  .meet-photo img { max-width: 360px; }
+}
 @media (max-width: 1024px) { .gallery-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px)  { .gallery-strip { grid-template-columns: 1fr; } .gallery-item { aspect-ratio: 4/3; } }
 
@@ -1821,12 +1829,11 @@ footer {
     <div class="is-text">
       <div class="section-head">
         <div class="section-number">01 &mdash; Our Story</div>
-        <h2>A White Oak staple<br><em>since 1979.</em></h2>
+        <h2>A White Oak practice<br><em>since 1979.</em></h2>
       </div>
-      <p class="lead">DeLaet Dentistry continues the legacy of Dr. Ken Brandt, DDS &mdash; who served this community for 45 years before transitioning into a well-earned retirement.</p>
-      <p>This practice has been a staple in the White Oak community for decades, proudly serving families across White Oak, Groesbeck, Monfort Heights, Cheviot, Dent, North Bend, and all of western Cincinnati.</p>
-      <p>The practice has undergone recent renovations with a complete upgrade of the operating space and technology to give our patients the best experience possible.</p>
-      <p>Our mission is simple: treat every patient as if they are an extension of our own family &mdash; so that they feel comfortable and valued.</p>
+      <p class="lead">DeLaet Dentistry transformed and continues the legacy of a 45 year old practice serving this local community.</p>
+      <p>This practice has been a staple in the White Oak community for decades, proudly servicing families across White Oak, Groesbeck, Monfort Heights, Cheviot, Dent, North Bend and all of western Cincinnati.</p>
+      <p>The practice had undergone a complete renovation and upgrade since transition in 2022. The new building, operating space, and technology allow us to give our patients the best experience possible.</p>
     </div>
     <div class="is-img"><img loading="lazy" src="./src/about-brand.jpg" alt="DeLaet Dentistry brand wall"></div>
   </div>
@@ -1847,7 +1854,7 @@ footer {
       <div><h2>Dr. Tyler (TJ)<br>DeLaet, <em>DMD</em></h2></div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:80px;align-items:start;margin-top:40px;" class="reveal">
+    <div class="meet-grid reveal" style="margin-top:40px;">
       <div>
         <p style="font-size:17px;line-height:1.85;color:#333;margin-bottom:24px;">
           Dr. Tyler (TJ) DeLaet, DMD was born and raised in the White Oak area of Cincinnati. He graduated from La Salle High School (2010) and began his collegiate studies at the University of Cincinnati &mdash; earning his B.S. in Health Sciences (2014) and M.S. in Biological Sciences (2015).
@@ -1859,59 +1866,26 @@ footer {
           Dr. DeLaet has always dreamed of owning his own dental practice in his hometown and serving the local community of White Oak. After graduating from dental school, he moved back to Cincinnati and began his dental career practicing in Harrison, OH. Eventually the opportunity presented itself to purchase this successful and well-respected practice from Dr. Ken Brandt, DDS.
         </p>
         <p style="font-size:17px;line-height:1.85;color:#333;margin-bottom:36px;">
-          Dr. DeLaet is a member of the American Dental Association. In his leisure time he enjoys playing golf, training local baseball players with his dad, and being an avid Cincinnati sports fan.
+          Dr. DeLaet is an avid sports enthusiast and loves embracing new life adventures. If you happen to find Dr. DeLaet out of the office in his leisure time, he&rsquo;s most likely out on the golf course competing amongst friends, at a stadium cheering on any of the Cincinnati sports teams, or traveling to new cities for bucket list memories.
         </p>
         <a onclick="showPage('contact')" class="meet-link">Say Hello &rarr;</a>
       </div>
-      <div>
-        <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal-deep);font-weight:600;margin-bottom:24px;">Credentials</div>
-        <ul class="cred-list">
-          <li><span class="year">2010</span><span class="cred">La Salle High School, Cincinnati</span></li>
-          <li><span class="year">2014</span><span class="cred">B.S. Health Sciences<br>Univ. of Cincinnati</span></li>
-          <li><span class="year">2015</span><span class="cred">M.S. Biological Sciences<br>Univ. of Cincinnati</span></li>
-          <li><span class="year">2019</span><span class="cred">DMD<br>Univ. of Louisville School of Dentistry</span></li>
-          <li><span class="year">&mdash;</span><span class="cred">American Dental Association</span></li>
-          <li><span class="year">&mdash;</span><span class="cred">Invisalign Certified Provider</span></li>
-        </ul>
+      <div class="meet-photo">
+        <img loading="lazy" src="./src/dr-delaet.jpg" alt="Dr. Tyler (TJ) DeLaet, DMD">
+        <div class="meet-photo-title">DMD, Owner &amp; Dentist</div>
       </div>
     </div>
   </section>
-
-  <!-- Our Space -->
-  <section style="padding-top: 60px;">
-    <div class="section-head reveal">
-      <div class="section-number">03 &mdash; Our Space</div>
-      <div><h2>A modern,<br><em>welcoming</em> practice.</h2></div>
-    </div>
-    <p class="section-head-sub reveal">We&rsquo;ve invested in a complete renovation of our space and technology so every visit is as comfortable and modern as possible.</p>
-  </section>
-  <div class="gallery-strip">
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt="DeLaet Dentistry exterior — White Oak, Cincinnati"><div class="gallery-caption">The front door</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt="DeLaet Dentistry entrance"><div class="gallery-caption">The entrance</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt="DeLaet Dentistry waiting room"><div class="gallery-caption">The waiting room</div></div>
-    <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"><div class="gallery-caption">Where you'll be cared for</div></div>
-  </div>
-
-
 
   <!-- Team -->
   <section id="about-team">
     <div class="section-head reveal">
-      <div class="section-number">04 &mdash; Our Team</div>
+      <div class="section-number">03 &mdash; Our Team</div>
       <div><h2>The people<br><em>behind</em> your smile.</h2></div>
     </div>
     <p class="section-head-sub reveal">From the moment you walk in to the moment you leave, our team is committed to making every visit feel comfortable, personal, and welcoming.</p>
 
     <div style="margin-top: 48px;" id="teamSection">
-      <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:56px;">
-        <div class="team-member reveal" style="width:200px;">
-          <div class="team-photo" style="overflow:hidden; width:200px; height:200px;">
-            <img src="./src/dr-delaet.jpg" alt="Dr. TJ DeLaet" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">
-          </div>
-          <div class="team-name" style="font-size:20px;">Dr. TJ DeLaet</div>
-          <div class="team-role">DMD, Owner &amp; Dentist</div>
-        </div>
-      </div>
       <div class="team-section-group">
         <div class="team-section-label">Front Office</div>
         <div class="team-row-2">
