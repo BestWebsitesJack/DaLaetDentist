@@ -1360,6 +1360,23 @@ footer {
 }
 @media (max-width: 1024px) { .gallery-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px)  { .gallery-strip { grid-template-columns: 1fr; } .gallery-item { aspect-ratio: 4/3; } }
+
+/* Home gallery: photos shown whole (no cropping). Each cell's width is proportional
+   to its photo's aspect ratio (--ar), so every photo in the row has the same height. */
+.gallery-strip.gallery-fit { display: flex; align-items: flex-start; gap: 2px; }
+.gallery-strip.gallery-fit .gallery-item {
+  flex: var(--ar) 1 0%;
+  min-width: 0;
+  aspect-ratio: var(--ar);
+  transition: flex-grow 0.5s cubic-bezier(0.2,0,0,1);
+}
+.gallery-strip.gallery-fit .gallery-caption { font-size: 18px; bottom: 18px; left: 18px; right: 18px; }
+/* Phone: all three photos in a single column at their natural shape */
+@media (max-width: 640px) {
+  .gallery-strip.gallery-fit { flex-direction: column; align-items: stretch; }
+  .gallery-strip.gallery-fit .gallery-item { flex: none; width: 100%; }
+  .gc-btn { display: none !important; }
+}
 /* Footer CTA band */
 .footer-cta {
   background: var(--teal-deep);
@@ -1705,22 +1722,20 @@ footer {
 
   <!-- Gallery -->
   <div id="space-home" style="position:relative;">
-    <div class="gallery-strip" id="gallery-grid">
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-1.jpg" alt="DeLaet Dentistry exterior — White Oak, Cincinnati"><div class="gallery-caption">The front door</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-2.jpg" alt="DeLaet Dentistry entrance"><div class="gallery-caption">Where you'll walk in</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-3.jpg" alt="DeLaet Dentistry waiting room"><div class="gallery-caption">Where you'll wait</div></div>
-      <div class="gallery-item"><img loading="lazy" src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"><div class="gallery-caption">Where the magic happens</div></div>
+    <div class="gallery-strip gallery-fit" id="gallery-grid">
+      <div class="gallery-item" style="--ar:0.6665"><img src="./src/hero-1.jpg" alt="DeLaet Dentistry exterior — White Oak, Cincinnati"><div class="gallery-caption">The front door</div></div>
+      <div class="gallery-item" style="--ar:1.4798"><img src="./src/hero-2.jpg" alt="DeLaet Dentistry entrance"><div class="gallery-caption">Where you'll walk in</div></div>
+      <div class="gallery-item" style="--ar:1.5004"><img src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"><div class="gallery-caption">Where the magic happens</div></div>
     </div>
-    <button onclick="gcMove(-1)" aria-label="Previous" style="position:absolute;top:50%;left:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8592;</button>
-    <button onclick="gcMove(1)" aria-label="Next" style="position:absolute;top:50%;right:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8594;</button>
+    <button class="gc-btn" onclick="gcMove(-1)" aria-label="Previous" style="position:absolute;top:50%;left:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8592;</button>
+    <button class="gc-btn" onclick="gcMove(1)" aria-label="Next" style="position:absolute;top:50%;right:12px;transform:translateY(-50%);background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;">&#8594;</button>
   </div>
   <script>
   (function(){
     var all = [
-      {src:'./src/hero-1.jpg', cap:'The front door'},
-      {src:'./src/hero-2.jpg', cap:'Where you\'ll walk in'},
-      {src:'./src/hero-3.jpg', cap:'Where you\'ll wait'},
-      {src:'./src/hero-4.jpg', cap:'Where the magic happens'}
+      {src:'./src/hero-1.jpg', cap:'The front door', ar:0.6665},
+      {src:'./src/hero-2.jpg', cap:'Where you\'ll walk in', ar:1.4798},
+      {src:'./src/hero-4.jpg', cap:'Where the magic happens', ar:1.5004}
     ];
     var offset = 0;
     window.gcMove = function(dir){
@@ -1730,6 +1745,7 @@ footer {
         var d = all[(offset + i) % all.length];
         item.querySelector('img').src = d.src;
         item.querySelector('.gallery-caption').textContent = d.cap;
+        item.style.setProperty('--ar', d.ar);
       });
     };
   })();
