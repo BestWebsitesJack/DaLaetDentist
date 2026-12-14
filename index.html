@@ -1375,6 +1375,15 @@ footer {
 .wwd-head .section-number { align-self: start; }
 .wwd-copy p { font-size: 18px; line-height: 1.7; color: #555; margin: 0 0 16px; }
 .wwd-copy p:last-child { margin-bottom: 0; }
+/* About: Our Story uses the same beige as the home "What We Do" band, edge to edge */
+#about-story {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+  padding-top: 172px;
+}
+@media (max-width: 1024px) { #about-story { padding-top: 130px; } }
+@media (max-width: 640px)  { #about-story { padding-top: 112px; } }
 .wwd-copy p.lead { font-family: var(--serif); font-weight: 300; font-size: 24px; line-height: 1.45; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 20px; }
 /* Our Story (desktop): a bit more room for the heading so it stays on two lines */
 @media (min-width: 1025px) {
@@ -1828,11 +1837,10 @@ footer {
 <!-- ═══ PAGE: ABOUT ═══════════════════════════════ -->
 <!-- ═══════════════════════════════════════════════ -->
 <div id="page-about" class="page">
-  <div style="padding-top:88px;"></div>
 
   <!-- Our Story -->
   <!-- NOTE: About hero image removed for now. A new one is planned; ./src/about-brand.jpg is still in the repo. -->
-  <section id="about-story" style="padding-top: 84px; padding-bottom: 72px;">
+  <section id="about-story" style="padding-bottom: 72px;">
     <div class="section-head wwd-head story-head reveal" style="margin-bottom:0;">
       <div class="section-number">01 &mdash; Our Story</div>
       <div>
@@ -1845,15 +1853,6 @@ footer {
       </div>
     </div>
   </section>
-
-  <!-- Mission quote -->
-  <div class="pull-quote">
-    <blockquote>We strive to provide exceptional dental care while building a positive patient-doctor relationship based on mutual trust, excellent customer service, and <em>personalized care.</em></blockquote>
-    <cite>
-      <span class="name">Dr. Tyler DeLaet, DMD</span>
-      <span class="title">DeLaet Dentistry</span>
-    </cite>
-  </div>
 
   <!-- Meet Dr -->
   <section>
