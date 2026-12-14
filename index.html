@@ -1375,6 +1375,12 @@ footer {
 .wwd-head .section-number { align-self: start; }
 .wwd-copy p { font-size: 18px; line-height: 1.7; color: #555; margin: 0 0 16px; }
 .wwd-copy p:last-child { margin-bottom: 0; }
+.wwd-copy p.lead { font-family: var(--serif); font-weight: 300; font-size: 24px; line-height: 1.45; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 20px; }
+/* Our Story (desktop): a bit more room for the heading so it stays on two lines */
+@media (min-width: 1025px) {
+  .wwd-head.story-head { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.1fr); }
+  .wwd-head.story-head h2 { font-size: 50px; letter-spacing: -1.6px; }
+}
 @media (max-width: 1024px) {
   .wwd-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
 }
@@ -1825,18 +1831,20 @@ footer {
   <div style="padding-top:88px;"></div>
 
   <!-- Our Story -->
-  <div class="img-split reveal" id="about-story">
-    <div class="is-text">
-      <div class="section-head">
-        <div class="section-number">01 &mdash; Our Story</div>
+  <!-- NOTE: About hero image removed for now. A new one is planned; ./src/about-brand.jpg is still in the repo. -->
+  <section id="about-story" style="padding-top: 84px; padding-bottom: 72px;">
+    <div class="section-head wwd-head story-head reveal" style="margin-bottom:0;">
+      <div class="section-number">01 &mdash; Our Story</div>
+      <div>
         <h2>A White Oak practice<br><em>since 1979.</em></h2>
       </div>
-      <p class="lead">DeLaet Dentistry transformed and continues the legacy of a 45 year old practice serving this local community.</p>
-      <p>This practice has been a staple in the White Oak community for decades, proudly servicing families across White Oak, Groesbeck, Monfort Heights, Cheviot, Dent, North Bend and all of western Cincinnati.</p>
-      <p>The practice had undergone a complete renovation and upgrade since transition in 2022. The new building, operating space, and technology allow us to give our patients the best experience possible.</p>
+      <div class="wwd-copy">
+        <p class="lead">DeLaet Dentistry transformed and continues the legacy of a 45 year old practice serving this local community.</p>
+        <p>This practice has been a staple in the White Oak community for decades, proudly servicing families across White Oak, Groesbeck, Monfort Heights, Cheviot, Dent, North Bend and all of western Cincinnati.</p>
+        <p>The practice had undergone a complete renovation and upgrade since transition in 2022. The new building, operating space, and technology allow us to give our patients the best experience possible.</p>
+      </div>
     </div>
-    <div class="is-img"><img loading="lazy" src="./src/about-brand.jpg" alt="DeLaet Dentistry brand wall"></div>
-  </div>
+  </section>
 
   <!-- Mission quote -->
   <div class="pull-quote">
