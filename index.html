@@ -1375,6 +1375,33 @@ footer {
 .wwd-head .section-number { align-self: start; }
 .wwd-copy p { font-size: 18px; line-height: 1.7; color: #555; margin: 0 0 16px; }
 .wwd-copy p:last-child { margin-bottom: 0; }
+/* Services page: text-only hero + compact service rows */
+.svc-band { padding-top: 64px; padding-bottom: 64px; scroll-margin-top: 100px; }
+.svc-beige {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+.svc-head .section-number { align-self: start; }
+.wwd-copy p strong { color: var(--ink); }
+.svc-top { padding: 172px 60px 64px; }
+.svc-top-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end; margin-top: 28px; }
+.svc-top h1 { font-family: var(--serif); font-weight: 300; font-size: 64px; line-height: 0.98; letter-spacing: -2px; color: var(--ink); margin: 0; }
+.svc-top h1 em { font-style: italic; font-weight: 400; color: var(--teal-deep); }
+.svc-top .signature-block { margin-bottom: 0; }
+.svc-top .hero-sub { font-size: 17px; line-height: 1.55; color: #3a3a3a; max-width: 560px; margin: 0 0 20px; }
+@media (min-width: 1025px) {
+  .svc-head h2 { font-size: 46px; letter-spacing: -1.5px; }
+}
+@media (max-width: 1024px) {
+  .svc-top { padding: 130px 40px 48px; }
+  .svc-top-grid { grid-template-columns: 1fr; gap: 28px; }
+  .svc-top h1 { font-size: 56px; }
+}
+@media (max-width: 640px) {
+  .svc-top { padding: 112px 24px 40px; }
+  .svc-top h1 { font-size: 48px; }
+}
 /* About: Our Story uses the same beige as the home "What We Do" band, edge to edge */
 #about-story {
   background: var(--paper);
@@ -1929,88 +1956,107 @@ footer {
 <!-- ═══════════════════════════════════════════════ -->
 <div id="page-services" class="page">
 
-  <div class="hero" style="border-bottom:3px solid var(--teal);">
-    <div class="hero-left">
-      <div class="eyebrow fade-in d1">
-        <span class="num">03</span>
-        <span class="rule"></span>
-        <span>What We Offer</span>
-      </div>
-      <h1 class="fade-in d2">
-        Everything<br>your smile<br><em>needs.</em>
-      </h1>
-      <p class="hero-sub fade-in d3">
-        Comprehensive, modern dentistry in one place. From routine cleanings to full smile makeovers &mdash; every treatment delivered with the attention to detail you&rsquo;d want for your own family.
-      </p>
-      <div class="signature-block fade-in d4">
-        <span class="signature">Tyler DeLaet</span>
-        <span class="signature-label">Delivered Personally</span>
+  <section class="svc-top" style="border-bottom:3px solid var(--teal);">
+    <div class="eyebrow fade-in d1">
+      <span class="num">03</span>
+      <span class="rule"></span>
+      <span>What We Offer</span>
+    </div>
+    <div class="svc-top-grid">
+      <h1 class="fade-in d2">Everything<br>your smile<br><em>needs.</em></h1>
+      <div class="svc-top-copy fade-in d3">
+        <p class="hero-sub">Comprehensive, modern dentistry in one place. From routine cleanings to full smile makeovers &mdash; every treatment delivered with the attention to detail you&rsquo;d want for your own family.</p>
+        <div class="signature-block">
+          <span class="signature">Tyler DeLaet</span>
+          <span class="signature-label">Delivered Personally</span>
+        </div>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="hero-image-frame"><img src="./src/hero-4.jpg" alt="DeLaet Dentistry treatment room"></div>
-    </div>
-  </div>
+  </section>
+
+  <!-- NOTE: Office photos removed from this page for now; new photos to be added later. -->
 
   <!-- Preventive -->
-  <div class="img-split reveal" id="svc-preventive">
-    <div class="is-text">
-      <div class="section-head"><div class="section-number">01 &mdash; Preventive</div><h2>Maintaining<br><em>your best</em> smile.</h2></div>
-      <p class="lead">The best dental work is the kind you never need. We focus on prevention so small issues stay small &mdash; and your smile stays yours.</p>
-      <p><strong>What&rsquo;s included:</strong> Routine cleanings, oral exams, digital X-rays, oral cancer screenings, fluoride treatments, sealants.</p>
-      <p>Modern digital X-rays mean less radiation and clearer images. Combined with our iTero 3D scanner, we see things traditional checkups miss.</p>
+  <section id="svc-preventive" class="svc-band">
+    <div class="section-head wwd-head svc-head reveal" style="margin-bottom:0;">
+      <div class="section-number">01 &mdash; Preventive</div>
+      <div><h2>Maintaining<br><em>your best</em> smile.</h2></div>
+      <div class="wwd-copy">
+        <p class="lead">The best dental work is the kind you never need. We focus on prevention so small issues stay small &mdash; and your smile stays yours.</p>
+        <p><strong>What&rsquo;s included:</strong> Routine cleanings, oral exams, digital X-rays, oral cancer screenings, fluoride treatments, sealants.</p>
+        <p>Modern digital X-rays mean less radiation and clearer images. Combined with our iTero 3D scanner, we see things traditional checkups miss.</p>
+      </div>
     </div>
-    <div class="is-img"><img loading="lazy" src="./src/svc-preventive.jpg" alt="Preventive care room"></div>
-  </div>
+  </section>
 
   <!-- Cosmetic -->
-  <div id="svc-cosmetic" style="background: var(--cream);">
-    <div class="img-split reveal reverse" style="padding: 80px 60px;">
-      <div class="is-text">
-        <div class="section-head"><div class="section-number">02 &mdash; Cosmetic</div><h2>Your best smile<br><em>awaits.</em></h2></div>
+  <section id="svc-cosmetic" class="svc-band svc-beige">
+    <div class="section-head wwd-head svc-head reveal" style="margin-bottom:0;">
+      <div class="section-number">02 &mdash; Cosmetic</div>
+      <div><h2>Your best smile<br><em>awaits.</em></h2></div>
+      <div class="wwd-copy">
         <p class="lead">Cosmetic dentistry is about more than teeth &mdash; it&rsquo;s about confidence. The way you smile in photos, the way you feel in a job interview, the way you catch yourself in the mirror.</p>
         <p><strong>What&rsquo;s included:</strong> Teeth whitening, porcelain veneers, cosmetic bonding, full smile makeovers.</p>
         <p>Every cosmetic case begins with a conversation. We want to understand what you&rsquo;re hoping for before we discuss what&rsquo;s possible.</p>
       </div>
-      <div class="is-img"><img loading="lazy" src="./src/svc-cosmetic.jpg" alt="Cosmetic treatment room"></div>
     </div>
-  </div>
+  </section>
 
   <!-- Restorative -->
-  <div class="img-split reveal" id="svc-restorative">
-    <div class="is-text">
-      <div class="section-head"><div class="section-number">03 &mdash; Restorative</div><h2>Restoring<br><em>function</em> &amp; beauty.</h2></div>
-      <p class="lead">When teeth are damaged, broken, or missing, we rebuild them &mdash; so you can eat, speak, and smile without a second thought.</p>
-      <p><strong>What&rsquo;s included:</strong> Fillings, crowns, bridges, partial and full dentures, root canal therapy, extractions.</p>
-      <p>We use materials that match your natural tooth color and techniques that minimize discomfort. Modern restorative dentistry is almost invisible.</p>
+  <section id="svc-restorative" class="svc-band">
+    <div class="section-head wwd-head svc-head reveal" style="margin-bottom:0;">
+      <div class="section-number">03 &mdash; Restorative</div>
+      <div><h2>Restoring<br><em>function</em> &amp; beauty.</h2></div>
+      <div class="wwd-copy">
+        <p class="lead">When teeth are damaged, broken, or missing, we rebuild them &mdash; so you can eat, speak, and smile without a second thought.</p>
+        <p><strong>What&rsquo;s included:</strong> Fillings, crowns, bridges, partial and full dentures, implant therapy to replace missing teeth, extractions.</p>
+        <p>We use materials that match your natural tooth color and techniques that minimize discomfort. Modern restorative dentistry is almost invisible.</p>
+        <p>When necessary, we provide highly recommended referrals to specialists to achieve the best treatment results needed.</p>
+      </div>
     </div>
-    <div class="is-img"><img loading="lazy" src="./src/svc-restorative.jpg" alt="Restorative treatment room"></div>
-  </div>
+  </section>
 
   <!-- Orthodontics -->
-  <div id="svc-orthodontics" style="background: var(--cream);">
-    <div class="img-split reveal reverse" style="padding: 80px 60px;">
-      <div class="is-text">
-        <div class="section-head"><div class="section-number">04 &mdash; Orthodontics</div><h2>A straighter smile,<br><em>on your terms.</em></h2></div>
+  <section id="svc-orthodontics" class="svc-band svc-beige">
+    <div class="section-head wwd-head svc-head reveal" style="margin-bottom:0;">
+      <div class="section-number">04 &mdash; Orthodontics</div>
+      <div><h2>A straighter smile,<br><em>on your terms.</em></h2></div>
+      <div class="wwd-copy">
         <p class="lead">Invisalign gives you the smile you want without a mouth full of metal. Clear aligners, custom-made, worn on your schedule.</p>
         <p><strong>What&rsquo;s included:</strong> Full Invisalign treatment planning, aligner fabrication and fittings, progress monitoring, retainers.</p>
         <p>Dr. DeLaet is a Certified Invisalign Provider. Treatment typically takes 6&ndash;18 months depending on your case.</p>
       </div>
-      <div class="is-img"><img loading="lazy" src="./src/svc-ortho.jpg" alt="Orthodontics consultation space"></div>
     </div>
-  </div>
+  </section>
 
   <!-- Family -->
-  <div class="img-split reveal" id="svc-family">
-    <div class="is-text">
-      <div class="section-head"><div class="section-number">05 &mdash; Family</div><h2>Care for<br><em>every</em> stage of life.</h2></div>
-      <p class="lead">We take care of entire families &mdash; your kids, your parents, your grandparents. One practice. Every generation.</p>
-      <p><strong>What&rsquo;s included:</strong> Pediatric dentistry, teen Invisalign, adult preventive and restorative care, senior dental care.</p>
-      <p>Kids&rsquo; first visits are gentle and friendly. We take the time to make the dentist feel like a safe place &mdash; because it is.</p>
+  <section id="svc-family" class="svc-band">
+    <div class="section-head wwd-head svc-head reveal" style="margin-bottom:0;">
+      <div class="section-number">05 &mdash; Family</div>
+      <div><h2>Care for<br><em>every</em> stage of life.</h2></div>
+      <div class="wwd-copy">
+        <p class="lead">We take care of entire families &mdash; your kids, your parents, your grandparents. One practice. Every generation.</p>
+        <p><strong>What&rsquo;s included:</strong> Pediatric dentistry, teen Invisalign, adult preventive and restorative care, senior dental care.</p>
+        <p>Kids&rsquo; first visits are gentle and friendly. We take the time to make the dentist feel like a safe place &mdash; because it is.</p>
+      </div>
     </div>
-    <div class="is-img"><img loading="lazy" src="./src/svc-family.jpg" alt="Welcoming family lobby"></div>
-  </div>
+  </section>
 
+  <!-- Before/After (same block as the home page) -->
+  <div class="pull-quote" style="padding: 72px 60px; background: var(--paper); color: var(--ink);">
+    <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--teal-deep);font-weight:600;margin-bottom:16px;">Treatment Results</div>
+    <blockquote style="color:var(--ink);font-size:38px;">A smile transformation.<br><em>Case 01.</em></blockquote>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:900px;margin:60px auto 0;">
+      <div style="overflow:hidden;position:relative;">
+        <img loading="lazy" src="./src/before-01.jpg" alt="Before smile transformation — DeLaet Dentistry" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
+        <div style="position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,0.6);color:white;padding:6px 14px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;">Before</div>
+      </div>
+      <div style="overflow:hidden;position:relative;">
+        <img loading="lazy" src="./src/after-01.jpg" alt="After smile transformation — DeLaet Dentistry" style="display:block;width:100%;height:auto;filter:contrast(1.05);">
+        <div style="position:absolute;bottom:16px;left:16px;background:var(--teal-deep);color:white;padding:6px 14px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;">After</div>
+      </div>
+    </div>
+  </div>
 
 </div>
 <!-- ═══ END SERVICES ═══ -->
