@@ -39,7 +39,7 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Allura&display=swap" rel="stylesheet">
 
 <!-- JSON-LD Schema -->
 <script type="application/ld+json">
@@ -81,8 +81,8 @@
   --paper: #f5f1ea;
   --mute: #666;
   --rule: rgba(0,0,0,0.08);
-  --sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Outfit', -apple-system, sans-serif;
+  --serif: 'DM Serif Display', Georgia, serif;
   --script: 'Allura', cursive;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -326,7 +326,6 @@ nav {
   letter-spacing: -1px;
   color: var(--ink);
   margin-bottom: 16px;
-  font-variation-settings: "opsz" 144;
 }
 .hero h1 em {
   font-style: italic;
@@ -449,7 +448,6 @@ nav {
   letter-spacing: -2px;
   color: var(--cream);
   margin-bottom: 10px;
-  font-variation-settings: "opsz" 144;
 }
 .trust-number sup { font-size: 22px; color: var(--teal); font-weight: 400; margin-left: 2px; }
 .trust-text {
@@ -1641,6 +1639,10 @@ footer {
   .nav-hamburger { padding: 11px; }
   .nav-hamburger span { width: 25px; }
 }
+
+/* Font option 3: DM Serif Display has a single weight - never synthesize bold/light */
+h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"] { font-weight: 400; font-synthesis: none; }
+.lead, .hero-sub em, h1 em, h2 em, h3 em, blockquote em { font-weight: 400; }
 </style>
 </head>
 <body>
@@ -2197,7 +2199,7 @@ footer {
       <!-- Left: Info -->
       <div>
         <div class="section-number" style="margin-bottom:24px;">01 &mdash; Contact</div>
-        <h2 style="font-family:var(--serif); font-weight:300; font-size:40px; line-height:1.1; letter-spacing:-1px; color:var(--ink); margin-bottom:40px; font-variation-settings:'opsz' 144;">Everything you<br><em style="color:var(--teal-dark);">need to know.</em></h2>
+        <h2 style="font-family:var(--serif); font-weight:300; font-size:40px; line-height:1.1; letter-spacing:-1px; color:var(--ink); margin-bottom:40px;">Everything you<br><em style="color:var(--teal-dark);">need to know.</em></h2>
 
         <div style="display:flex; flex-direction:column; gap:0;">
 
