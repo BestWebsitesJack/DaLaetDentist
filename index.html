@@ -1775,6 +1775,13 @@ h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"
 /* Award badges in the trust bar */
 .trust-badge img { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; }
 @media (max-width: 640px) { .trust-badge img { max-width: 170px; } }
+
+/* Phone: footer call-to-action stacks (no sideways overflow) and footer credits stack */
+@media (max-width: 640px) {
+  .footer-cta { flex-direction: column; align-items: flex-start; padding: 44px 24px; gap: 24px; }
+  .footer-cta-btn { align-self: stretch; text-align: center; padding: 14px 20px; }
+  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
 </style>
 </head>
 <body>
