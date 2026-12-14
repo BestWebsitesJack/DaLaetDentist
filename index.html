@@ -1358,6 +1358,12 @@ footer {
   text-shadow: 0 2px 20px rgba(0,0,0,0.5);
   z-index: 2;
 }
+/* Home "What We Do": same beige as the pull-quote band, running edge to edge */
+#services-home {
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
 @media (max-width: 1024px) { .gallery-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px)  { .gallery-strip { grid-template-columns: 1fr; } .gallery-item { aspect-ratio: 4/3; } }
 
