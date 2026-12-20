@@ -2015,7 +2015,7 @@ h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"
   </section>
 
   <!-- Meet Dr -->
-  <section>
+  <section id="about-meet">
     <div class="section-head reveal">
       <div class="section-number">02 &mdash; Meet Dr. DeLaet</div>
       <div><h2>Dr. Tyler (TJ)<br>DeLaet, <em>DMD</em></h2></div>
@@ -2044,8 +2044,8 @@ h1, h2, h3, h4, .fin-title, blockquote, .signature-block, [style*="var(--serif)"
     </div>
   </section>
 
-  <!-- Team -->
-  <section id="about-team">
+  <!-- Team: HIDDEN until staff photos are ready. To show it again, delete hidden and style="display:none" below. -->
+  <section id="about-team" hidden style="display:none;">
     <div class="section-head reveal">
       <div class="section-number">03 &mdash; Our Team</div>
       <div><h2>The people<br><em>behind</em> your smile.</h2></div>
@@ -2478,7 +2478,7 @@ const pageMeta = {
 
 const sectionMap = {
   home:     [['top','Home'],['reviews-home','Reviews'],['services-home','Services'],['space-home','Our Space']],
-  about:    [['top','About'],['about-story','Our Story'],['about-team','Our Team']],
+  about:    [['top','About'],['about-story','Our Story'],['about-meet','Meet Dr. DeLaet']],
   services: [['top','Overview']],
   finances: [['top','Overview']],
   contact:  [['top','Say Hello']]
