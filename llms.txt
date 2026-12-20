@@ -1,0 +1,16 @@
+# DeLaet Dentistry
+
+> Family and cosmetic dental practice in White Oak, Cincinnati, Ohio. Led by Dr. Tyler "TJ" DeLaet, DMD, born and raised in White Oak, continuing a 45-year family dental tradition.
+
+- Address: 7601 Cheviot Rd, Cincinnati, OH 45247
+- Phone: (513) 741-8223
+- Email: delaetdentistry@gmail.com
+- Hours: Monday-Wednesday 8am-5pm, Thursday 7am-3pm, closed Friday-Sunday
+- Insurance: accepts all insurance; in-network with Delta Dental. CareCredit financing available.
+
+## Pages
+- [Home](https://delaetdentistry.com/): practice overview, patient reviews, awards
+- [About](https://delaetdentistry.com/about): Dr. DeLaet and the practice story
+- [Services](https://delaetdentistry.com/services): preventive, cosmetic, restorative, orthodontics (Invisalign) and family dentistry
+- [Finances](https://delaetdentistry.com/finances): insurance, payment plans, membership plan, CareCredit
+- [Contact](https://delaetdentistry.com/contact): phone, email, map and hours

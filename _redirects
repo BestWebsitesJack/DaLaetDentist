@@ -8,8 +8,4 @@
 /financial /finances 301
 /wp-admin/* / 301
 /wp-login.php / 301
-/about /index.html 200
-/services /index.html 200
-/finances /index.html 200
-/contact /index.html 200
 /* /404.html 404
