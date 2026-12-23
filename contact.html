@@ -1818,6 +1818,33 @@ footer a[href^="https://bestwebsites"] { color: #8fd6d6 !important; }
 .trust-label { color: rgba(255,255,255,0.95); }
 @media (max-width: 1024px) { .hero-phone { display: inline-block; padding: 8px 0; } }
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RBLDG3JMJB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RBLDG3JMJB', { send_page_view: false });
+  // The site switches pages without reloading, so each view is sent by hand.
+  function trackPageView(name) {
+    try {
+      var m = (typeof pageMeta !== 'undefined' && pageMeta[name]) || { path: location.pathname, title: document.title };
+      gtag('event', 'page_view', { page_title: m.title, page_path: m.path, page_location: 'https://delaetdentistry.com' + (m.path === '/' ? '/' : m.path) });
+    } catch (e) {}
+  }
+  // Count taps on the phone number, email, directions and downloadable forms.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = null;
+    if (h.indexOf('tel:') === 0) ev = 'phone_click';
+    else if (h.indexOf('mailto:') === 0) ev = 'email_click';
+    else if (h.indexOf('maps.google') > -1 || h.indexOf('google.com/maps') > -1) ev = 'directions_click';
+    else if (/\.pdf($|\?)/i.test(h)) ev = 'form_download';
+    else if (h.indexOf('carecredit') > -1) ev = 'carecredit_click';
+    if (ev) { try { gtag('event', ev, { link_url: h, page_path: location.pathname }); } catch (err) {} }
+  }, true);
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main" onclick="var m=document.getElementById('main');if(m){m.focus();}">Skip to main content</a>
@@ -2551,6 +2578,7 @@ function showPage(name, fromHistory) {
       } catch (e) {}
     }
   }
+  trackPageView(name);
   // Update progress rail
   renderProgressRail(name);
   // Scroll to top
@@ -2637,7 +2665,7 @@ function pageFromLocation() {
 }
 (function initRoute() {
   const start = pageFromLocation();
-  if (start !== 'home') showPage(start, true);
+  if (start !== 'home') showPage(start, true); else trackPageView('home');
   try { history.replaceState({ page: start }, '', pageMeta[start].path); } catch (e) {}
 })();
 window.addEventListener('popstate', () => showPage(pageFromLocation(), true));
